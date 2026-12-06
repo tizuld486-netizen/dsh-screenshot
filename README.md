@@ -31,26 +31,56 @@ Requires DeepSeek Harness **0.2.2-rc.5** or newer (`engines.dsh`).
 
 ## Install
 
-From a local clone:
+The package lives on npm as `dsh-composer-screenshot`:
+
+```text
+plugin_manager install_bundle  target: dsh-composer-screenshot
+```
+
+Or type the name into **Plugin manager → Add plugin → Install source: npm official
+registry**. Restart DeepSeek Harness afterwards — the Host half registers the
+`/screenshot` command at startup. The camera button then sits in the composer
+control row of every Session, just left of the model selector.
+
+From a local clone instead:
 
 ```bash
 git clone https://github.com/tizuld486-netizen/dsh-screenshot.git
 ```
 
-Then ask DSH to install the folder as a bundle (Plugin manager → install from folder, or):
-
-```text
-plugin_manager install_bundle  target: <absolute path to the cloned folder>
-```
-
-Pinned to a commit, straight from GitHub:
+then install that folder as a bundle (absolute path), or pin a commit:
 
 ```text
 plugin_manager install_bundle  target: git+https://github.com/tizuld486-netizen/dsh-screenshot.git#<commit>
 ```
 
-Restart the DeepSeek Harness desktop app afterwards — the Host half registers the
-`/screenshot` command at startup. Open a Session and the camera button is already there.
+### Staying up to date
+
+Every release goes out with `npm publish`, so the `latest` dist-tag always points
+at the newest version and a fresh install needs no version number.
+
+An installed copy does not upgrade itself. When the registry has a newer version,
+the plugin's row in **Plugin manager** offers **Update**: that installs the exact
+new version and rolls back to the previous one if the install fails. Reinstalling
+the same package name is *not* an upgrade — the profile's `pnpm-lock.yaml` keeps
+the version it already resolved — so use Update, or name an exact version such as
+`dsh-composer-screenshot@0.1.2`.
+
+pnpm can hold back versions published in the last few hours (`minimumReleaseAge`);
+an explicit `@version` bypasses that wait.
+
+### Marketplace index
+
+This repository also publishes a format-1 plugin index:
+
+```text
+https://raw.githubusercontent.com/tizuld486-netizen/dsh-screenshot/main/market.json
+```
+
+Install the optional **custom plugin indexes** bundle (Settings → Plugins →
+Experimental plugins), then open **Plugins → Discover → Index sources** and add
+that URL. The plugin then shows up in Discover with its version history and its
+install or update state.
 
 ## Usage
 
