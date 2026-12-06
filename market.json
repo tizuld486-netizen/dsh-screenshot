@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "title": { "en": "DSH plugins by tizuld486-netizen", "zh": "tizuld486-netizen 的 DSH 插件" },
+  "description": {
+    "en": "Small plugins that add one missing convenience to DeepSeek Harness.",
+    "zh": "给 DeepSeek Harness 补上一个小便利的插件集。"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-screenshot",
+      "title": { "en": "Screenshot", "zh": "截屏" },
+      "description": {
+        "en": "Camera button in the composer: select any part of the desktop and the picture lands in the current Session.",
+        "zh": "输入框旁的相机按钮：框选桌面任意区域，图片直接进入当前会话。"
+      },
+      "author": "tizuld486-netizen",
+      "homepage": "https://github.com/tizuld486-netizen/dsh-screenshot#readme",
+      "repository": {
+        "url": "https://github.com/tizuld486-netizen/dsh-screenshot"
+      },
+      "metadata": {
+        "keywords": ["screenshot", "capture", "image", "composer"],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796536929,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/tizuld486-netizen/dsh-screenshot",
+            "commit": "8bf72d22718478823ca20dc34e00480a3c466bf7"
+          },
+          "engines": { "dsh": ">=0.2.2-rc.5" }
+        }
+      ]
+    }
+  ]
+}
