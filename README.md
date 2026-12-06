@@ -8,7 +8,8 @@ Session as a normal image — right next to the text you are about to send.
 
 ## Features
 
-- **📷 button in the composer**, top-right corner of the input card, next to the send area.
+- **📷 button in the composer row**, right end of the control row, immediately left of the model
+  selector and level with the send circle — it keeps its seat when the draft grows tall.
 - **Select any area** of any screen: the capture helper dims the desktop and lets you drag a
   rectangle; press `Esc` to cancel.
 - **Right-click** the button to grab every display at once.
@@ -29,13 +30,6 @@ Session as a normal image — right next to the text you are about to send.
 Requires DeepSeek Harness **0.2.2-rc.5** or newer (`engines.dsh`).
 
 ## Install
-
-From npm — this is the shortest path, and the one the Plugin manager's
-**npm official source** resolves by name:
-
-```text
-plugin_manager install_bundle  target: dsh-composer-screenshot
-```
 
 From a local clone:
 
@@ -100,7 +94,7 @@ Then restart the app. Nothing else is touched; the temp folder can be removed by
 
 ## 中文说明
 
-在输入框右上角加一个 📷 按钮：点一下，桌面变暗，拖动框选任意区域，图片直接进入当前会话的
+在输入框底部那一行的右端加一个 📷 按钮：点一下，桌面变暗，拖动框选任意区域，图片直接进入当前会话的
 输入框；右键按钮 = 整屏截取；也可以在会话里用 `/screenshot` 或 `/screenshot full`。
 
 安装：把本仓库克隆到本地，用 `plugin_manager install_bundle` 指定这个文件夹，然后重启 DSH；

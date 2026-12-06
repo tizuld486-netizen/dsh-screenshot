@@ -2,11 +2,14 @@
 
 ## Where the button lives
 
-The Client half registers into the slot `conversation.input.overlay` (a `list` slot declared by
-`@deepseek-ai/dsh-client-ui-conversation`, anchored on the composer card's top edge) and paints a
-single 26×26 camera button in its top-right corner. The button is `position: absolute; top: 6px;
-right: 8px` inside that zero-height anchor, so it never changes the composer's height and never
-competes with the attachment rail for layout.
+The Client half registers into the slot `conversation.input.right` — a `list` slot that
+`@deepseek-ai/dsh-client-ui-conversation` renders inside the composer's control row, in the
+trailing group just left of the model selector (`skeleton/InputBar.tsx:540`).
+
+That row is ordinary flex layout, so the button never moves when the draft grows: the card
+gets taller, the row stays at the bottom. Its size and seat copy the send circle beside it —
+34×34, `border-radius: 999px`, `transform: translateY(-2px)` — while the fill stays
+transparent until hover, so the blue send circle keeps its role as the primary action.
 
 ## Round trip
 

@@ -12,7 +12,7 @@
     "categories": {},
     "labels": {},
     "sortKeys": {},
-    "updatedAt": 1796540482
+    "updatedAt": 1796542202
   },
   "plugins": [
     {
@@ -41,6 +41,16 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796542202,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        },
         {
           "version": "0.1.0",
           "publishTimestamp": 1796536929,

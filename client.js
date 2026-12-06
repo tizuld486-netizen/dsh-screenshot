@@ -43,33 +43,26 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.dsh-shot-slot {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
 .dsh-shot {
   display: grid;
   flex: none;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: none;
   border-radius: 999px;
+  corner-shape: round;
   background: transparent;
-  color: var(--dsw-alias-label-tertiary, inherit);
+  color: var(--dsw-alias-label-secondary, inherit);
   opacity: 0.85;
   cursor: pointer;
-  transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
+  transform: translateY(-2px);
+  transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease;
 }
 .dsh-shot:hover:not(:disabled) {
   background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.16));
-  color: var(--dsw-alias-label-secondary, inherit);
+  color: var(--dsw-alias-label-primary, inherit);
   opacity: 1;
 }
 .dsh-shot:focus-visible {
@@ -82,8 +75,8 @@ window.__ModuleLoader__.load({
 }
 .dsh-shot svg {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 @keyframes dsh-shot-spin {
   to { transform: rotate(360deg); }
@@ -102,26 +95,24 @@ window.__ModuleLoader__.load({
       document.head.appendChild(style)
     }
 
-    /** The outline camera the composer row already visually rhymes with. */
+    /** The solid camera that matches the weight of the send arrow beside it. */
     const CameraIcon = React.memo(function CameraIcon() {
       return h('svg', {
-        viewBox: '0 0 24 24',
-        fill: 'none',
-        stroke: 'currentColor',
-        strokeWidth: 1.7,
-        strokeLinecap: 'round',
-        strokeLinejoin: 'round',
+        viewBox: '0 0 16 16',
+        fill: 'currentColor',
         'aria-hidden': true,
       },
-      h('path', { d: 'M4 8.5h2.6l1.3-2h8.2l1.3 2H20a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 20 18.5H4A1.5 1.5 0 0 1 2.5 17v-7A1.5 1.5 0 0 1 4 8.5Z' }),
-      h('circle', { cx: 12, cy: 13.2, r: 3.2 }))
+      h('path', {
+        fillRule: 'evenodd',
+        d: 'M3.3 5.1h1.85l.78-1.33a1.25 1.25 0 0 1 1.08-.62h1.98a1.25 1.25 0 0 1 1.08.62l.78 1.33h1.85A1.8 1.8 0 0 1 14.5 6.9v5.1a1.8 1.8 0 0 1-1.8 1.8H3.3a1.8 1.8 0 0 1-1.8-1.8V6.9a1.8 1.8 0 0 1 1.8-1.8Zm4.7 1.7a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z',
+      }))
     })
 
-    /** A quiet spinner: one arc that turns while the selection overlay is up. */
+    /** The same arc the send button turns while a message is on its way. */
     const SpinnerIcon = React.memo(function SpinnerIcon() {
-      return h('svg', { viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true },
-        h('circle', { cx: 12, cy: 12, r: 8, stroke: 'currentColor', strokeWidth: 1.7, opacity: 0.25 }),
-        h('path', { d: 'M20 12a8 8 0 0 0-8-8', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' }))
+      return h('svg', { viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+        h('circle', { cx: 8, cy: 8, r: 6, stroke: 'currentColor', strokeOpacity: 0.35, strokeWidth: 2 }),
+        h('path', { d: 'M8 2a6 6 0 0 1 6 6', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' }))
     })
 
     /**
@@ -213,27 +204,26 @@ window.__ModuleLoader__.load({
           })
       }, [props, t])
 
-      return h('div', { className: 'dsh-shot-slot' },
-        h('button', {
-          type: 'button',
-          className: 'dsh-shot',
-          'data-busy': busy ? 'true' : 'false',
-          disabled: busy,
-          title: translate(t, 'button.title', DICTIONARIES.en['button.title']),
-          'aria-label': translate(t, 'button.label', DICTIONARIES.en['button.label']),
-          onMouseDown: event => event.stopPropagation(),
-          onClick: (event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            shoot('region')
-          },
-          onContextMenu: (event) => {
-            event.preventDefault()
-            event.stopPropagation()
-            shoot('full')
-          },
+      return h('button', {
+        type: 'button',
+        className: 'dsh-shot',
+        'data-busy': busy ? 'true' : 'false',
+        disabled: busy,
+        title: translate(t, 'button.title', DICTIONARIES.en['button.title']),
+        'aria-label': translate(t, 'button.label', DICTIONARIES.en['button.label']),
+        onMouseDown: event => event.stopPropagation(),
+        onClick: (event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          shoot('region')
         },
-        h(busy ? SpinnerIcon : CameraIcon)))
+        onContextMenu: (event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          shoot('full')
+        },
+      },
+      h(busy ? SpinnerIcon : CameraIcon))
     }
 
     return {
@@ -241,8 +231,8 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ensureStyle()
         ctx.effect(() => ctx.locale.register(NS, DICTIONARIES), 'dsh-screenshot: dictionaries')
-        ctx.slots.inject('conversation.input.overlay', () => ctx.slots.register({
-          name: 'conversation.input.overlay',
+        ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
+          name: 'conversation.input.right',
           id: 'screenshot',
           order: 15,
           locale: NS,
