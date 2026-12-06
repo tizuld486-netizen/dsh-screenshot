@@ -12,7 +12,7 @@
     "categories": {},
     "labels": {},
     "sortKeys": {},
-    "updatedAt": 1796542202
+    "updatedAt": 1796544007
   },
   "plugins": [
     {
@@ -21,6 +21,7 @@
         "en": "Screenshot",
         "zh": "截屏"
       },
+      "icon": "icon.svg",
       "description": {
         "en": "Camera button in the composer: select any part of the desktop and the picture lands in the current Session.",
         "zh": "输入框旁的相机按钮：框选桌面任意区域，图片直接进入当前会话。"
