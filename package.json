@@ -1,0 +1,56 @@
+{
+  "name": "dsh-screenshot",
+  "version": "0.1.0",
+  "description": "A camera button in the DSH composer: select any part of the desktop and the picture lands in the current Session",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "screenshot",
+    "capture"
+  ],
+  "license": "MIT",
+  "author": "tizuld486-netizen",
+  "homepage": "https://github.com/tizuld486-netizen/dsh-screenshot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tizuld486-netizen/dsh-screenshot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tizuld486-netizen/dsh-screenshot/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "capture.ps1",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "market.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

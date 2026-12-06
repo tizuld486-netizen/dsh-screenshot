@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "截屏",
+    "description": "在输入框旁加一个相机按钮：框选桌面任意区域，图片直接进入当前会话。",
+    "detail": "docs/DETAIL.md"
+  }
+}

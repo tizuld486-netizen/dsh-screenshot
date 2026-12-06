@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Screenshot",
+    "description": "Puts a camera button beside the composer: select any part of the desktop and the picture lands in the current Session.",
+    "detail": "docs/DETAIL.md"
+  }
+}
