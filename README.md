@@ -1,4 +1,4 @@
-# dsh-screenshot
+# dsh-composer-screenshot
 
 A camera button in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) composer.
 Click it, drag a box over any part of your desktop, and the picture is attached to the current
@@ -29,6 +29,13 @@ Session as a normal image — right next to the text you are about to send.
 Requires DeepSeek Harness **0.2.2-rc.5** or newer (`engines.dsh`).
 
 ## Install
+
+From npm — this is the shortest path, and the one the Plugin manager's
+**npm official source** resolves by name:
+
+```text
+plugin_manager install_bundle  target: dsh-composer-screenshot
+```
 
 From a local clone:
 
@@ -86,7 +93,7 @@ Nothing leaves the machine; the helper only writes a local file.
 ## Uninstall
 
 ```text
-plugin_manager remove_bundle  target: dsh-screenshot
+plugin_manager remove_bundle  target: dsh-composer-screenshot
 ```
 
 Then restart the app. Nothing else is touched; the temp folder can be removed by hand.

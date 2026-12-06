@@ -1,4 +1,4 @@
-# dsh-screenshot — details
+# dsh-composer-screenshot — details
 
 ## Where the button lives
 

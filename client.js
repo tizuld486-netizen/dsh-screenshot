@@ -4,13 +4,13 @@
  * captured PNG into a composer attachment.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-screenshot',
+  id: 'dsh-composer-screenshot',
   factory(require) {
     const React = require('react')
     const h = React.createElement
 
     /** Locale namespace shared with the `locale` slot option. */
-    const NS = 'dsh-screenshot'
+    const NS = 'dsh-composer-screenshot'
     const STYLE_ID = 'dsh-screenshot-style'
 
     const DICTIONARIES = {

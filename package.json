@@ -1,5 +1,5 @@
 {
-  "name": "dsh-screenshot",
+  "name": "dsh-composer-screenshot",
   "version": "0.1.0",
   "description": "A camera button in the DSH composer: select any part of the desktop and the picture lands in the current Session",
   "keywords": [
